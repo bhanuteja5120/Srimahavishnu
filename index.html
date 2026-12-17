@@ -1840,4 +1840,38 @@ all('[data-mood]').forEach((b,i)=>on(b,'click',()=>choosePrayer(i)));
 choosePrayer(new Date().getHours()>=18?3:0);
 sync();route();
 })();
-</script></body></html>
+</script><!-- Optional analytics, off until consent -->
+<style>
+#sv-analytics-panel{position:fixed;bottom:16px;left:16px;z-index:99999;max-width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:#fffaf1;color:#35291e;border:1px solid #d8c4a0;border-radius:14px;padding:16px;box-shadow:0 5px 24px #0002;font:14px/1.5 system-ui,sans-serif}#sv-analytics-panel button,#sv-analytics-settings{font:inherit;cursor:pointer;border:1px solid #a58a60;border-radius:8px;padding:8px 12px;background:#fffaf1;color:#35291e}#sv-analytics-panel button{margin:5px 5px 0 0}#sv-analytics-panel button:first-of-type{background:#73552e;color:white}#sv-analytics-settings{display:block;margin:12px auto}#sv-analytics-panel[hidden]{display:none}
+</style>
+<button type="button" id="sv-analytics-settings">Analytics privacy settings</button>
+<section id="sv-analytics-panel" aria-label="Analytics privacy preferences" hidden>
+<strong>Optional website analytics</strong>
+<p>Allow Google Analytics to measure visits? Google receives usage and device information. You can decline and still use the entire website.</p>
+<button type="button" id="sv-analytics-yes">Allow analytics</button><button type="button" id="sv-analytics-no">Decline</button>
+</section>
+<script>
+(function(){
+ const id='G-CTXBQYFHEM', key='sv-analytics-consent';
+ const panel=document.getElementById('sv-analytics-panel');
+ let choice=null, loaded=false;
+ try{choice=localStorage.getItem(key)}catch(e){}
+ window['ga-disable-'+id]=choice!=='yes';
+ function enable(){
+   window['ga-disable-'+id]=false;
+   if(loaded)return;loaded=true;
+   window.dataLayer=window.dataLayer||[];
+   window.gtag=function(){window.dataLayer.push(arguments)};
+   gtag('js',new Date());
+   gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+   gtag('event','page_view',{page_location:location.origin+'/',page_title:'Sri Maha Vishnu',page_referrer:''});
+   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(script);
+ }
+ function save(value){choice=value;try{localStorage.setItem(key,value)}catch(e){}panel.hidden=true;if(value==='yes'){enable()}else{window['ga-disable-'+id]=true;for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){for(const domain of ['', ';domain='+location.hostname,';domain=.srimahavishnu.in'])document.cookie=name+'=;Max-Age=0;path=/'+domain;}}}}
+ document.getElementById('sv-analytics-yes').addEventListener('click',()=>save('yes'));
+ document.getElementById('sv-analytics-no').addEventListener('click',()=>save('no'));
+ document.getElementById('sv-analytics-settings').addEventListener('click',()=>{panel.hidden=!panel.hidden});
+ if(choice==='yes')enable();else if(choice!=='no')panel.hidden=false;
+})();
+</script>
+</body></html>
